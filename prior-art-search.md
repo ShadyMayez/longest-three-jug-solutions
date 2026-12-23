@@ -21,3 +21,9 @@ Before submission it would be sensible to ask Stan Wagon whether the question wa
 - Fresh web searches, arXiv (8 queries) and a new reading of Wagon's page, Zielinski's notes and Hegde-Kulamarva v4: no proof of an upper bound for all T, no answer to the question.
 - Found an omission in our paper: Zielinski's notes (section 6) conjecture d <= W+3 for any amount of water W <= (A+B+C)/2. Now credited. We do not prove it for W > A. checks/zielinski_conjecture.c: for all A <= 26 the distance is at most W+1.
 - Not checked: OpenAlex refused this time (error 429); https://vamshij.com/books/wagon/ (solutions to Wagon's problems) could not be reached; the book Bicycle or Unicycle? was not seen.
+
+## Third check, 23 December 2026: Zielinski's conjecture d <= W+3
+
+The paper now proves it for whole litres (Theorem 4 and Corollary 1), with the better bound W+1; for real contents it is false.
+- Searched for an earlier proof: the registry of open-math-agents, Stack Exchange, the web, zbMATH, Crossref, arXiv. None found.
+- New citation: McDiarmid and Ramirez Alfonsin, Sharing jugs of wine, Discrete Math. 125 (1994) 279-287. Only the abstract could be read (the publisher's page refused); according to it the paper treats A = B+C with the largest jug full.

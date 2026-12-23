@@ -9,8 +9,9 @@ the exact maximum is
 
 max( 2⌊(A+1)/2⌋, 2⌊(2A−4)/3⌋ ),
 
-so the answer is no for all A ≥ 10. It also proves and extends a bound sketched by Piotr Zieliński for little water, and gives
-a bound for real contents.
+so the answer is no for all A ≥ 10. It also bounds the number of pours by the total amount T of water (at most half of all
+capacities together): T + 1 pours are enough for whole litres. This proves a conjecture of Piotr Zieliński from 2015, who
+guessed T + 3. For T > A and T ≥ 10 the exact maximum is 2⌊T/2⌋ − 2. For real contents the paper proves two further bounds.
 
 ## Access
 
@@ -24,19 +25,20 @@ reuse has been granted.
 | Path | What it is |
 |---|---|
 | `longest-three-jug-solutions.tex`, `.pdf` | the paper |
-| `checks/` | programs that test the theorems by playing the puzzle; `checks/reviewer/` has the separate programs of the sceptical AI reviewer |
+| `checks/` | programs that test the theorems by playing the puzzle; `checks/reviewer/` has the separate programs of the sceptical AI reviewer (`total/`: for the theorem on the total amount) |
 | `lean/ThreeJugsCheck.lean` | Lean 4 proofs of a few parts only; the theorems themselves are not formalized |
 | `prior-art-search.md` | where earlier solutions were looked for, what was found, and what could not be checked |
 
 ## Reproducing the results
 
 `checks/run_checks.sh` (Linux, gcc with OpenMP; a few seconds) compares Theorems 1 and 2 with all puzzles up to A = 40 and with
-near-extremal ones for A = 99, 100, 101. `checks/run_checks.sh 56` repeats the complete search quoted in the paper.
+near-extremal ones for A = 99, 100, 101, and Theorem 4(a) and its corollary with all puzzles up to T = 32. `checks/run_checks.sh 56 60` repeats
+the complete searches quoted in the paper.
 `python3 checks/brute_force.py` also tests fractional contents. The Lean file needs Lean 4.37.1 with mathlib.
 Paper: `latexmk -pdf longest-three-jug-solutions.tex`
 
 ## Status
 
 The proofs, programs and text were produced with Claude, an AI system by Anthropic, at the request of the author. A second
-instance of the same system tried twice to refute them; its corrections are included. No mathematician has checked the paper yet.
+instance of the same system tried to refute them, twice for Theorems 1–3 and once for Theorem 4; its corrections are included. No mathematician has checked the paper yet.
 No earlier solution was found, but unpublished work cannot be excluded.

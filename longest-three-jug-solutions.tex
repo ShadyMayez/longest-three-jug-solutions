@@ -9,6 +9,7 @@
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
 \theoremstyle{remark}
 \newtheorem*{remark}{Remark}
 
@@ -30,7 +31,7 @@
 \begin{abstract}
 Three jugs with integer capacities $A\ge B\ge C$ hold some water. A move pours one jug into another until the first is empty or the second is full. In 2015 Stan Wagon asked whether a solvable puzzle of this kind can need more than $\frac43(A-2)$ moves. We show that, for each $A\ge3$, the largest number of moves that a solvable puzzle with integer contents can need is exactly
 \[\max\left(2\fl{\tfrac{A+1}{2}},\,2\fl{\tfrac{2A-4}{3}}\right).\]
-So the answer is no for all $A\ge10$, while there are such puzzles for some smaller $A$. We also prove, and extend to $T\le A$, a statement that Piotr Zieli\'nski sketched for total amount of water $T=A$: if $T\le A$, then $T$ moves suffice, except in one family of puzzles that need $T+1$. If the contents may be arbitrary real numbers, at most $\frac83A-1$ moves are needed for $A\ge5$, and this is sharp up to rounding for infinitely many $A$.
+So the answer is no for all $A\ge10$, while there are such puzzles for some smaller $A$. We also bound the number of moves by the total amount $T$ of water, where we may assume $2T\le A+B+C$. For integer contents $T+1$ moves suffice, which proves a conjecture of Piotr Zieli\'nski, and if $T>A$ and $T\ge10$, the exact maximum is $2\fl{T/2}-2$. For arbitrary real contents we prove the bounds $\frac83A-1$ for $A\ge5$ and $2\lceil T\rceil+1$; the first is attained, up to rounding, for infinitely many $A$, the second for every integer $T\ge1$.
 \end{abstract}
 
 \maketitle
@@ -60,8 +61,24 @@ For $T=A$ the exceptional case is $(A,A,2)$ with $A$ odd. That only these puzzle
 Let the capacities be integers, $A\ge5$, and let the contents be arbitrary non-negative real numbers. If $t$ can be reached from $s$, then $\dist(s,t)\le\frac83A-1$. For $A=3k+1$ with $k\ge2$ the value $8k+1=\fl{\frac83A-1}$ is attained.
 \end{theorem}
 
+The next theorem bounds the length of solutions by the amount of water.
+
+\begin{theorem}\label{thm:total}
+Let the capacities be integers and $2T\le A+B+C$, and let $t$ be reachable from $s$.
+\begin{itemize}
+\item[(a)] Let the contents be integers and $T>A$. If $T=8$ or $T\ge10$, then $\dist(s,t)\le2\fl{T/2}-2$, and for each such $T$ there are capacities and states with equality. For $T=3,4,5,6,7,9$ the largest distances are $2,3,4,5,5,7$.
+\item[(b)] If the contents are real, then $\dist(s,t)\le2\lceil T\rceil+1$. For each integer $T\ge1$ there are capacities and states with equality.
+\end{itemize}
+\end{theorem}
+In (a) the largest distance is taken over all capacities with $A<T$ and $2T\le A+B+C$ and all states. These conditions imply $T\ge3$. The condition $2T\le A+B+C$ is no restriction: if it does not hold, replace all contents by the empty space, see Section~\ref{sec:chords}, and apply the theorem to $T'=A+B+C-T$; the condition in (a) is then $T'>A$.
+\begin{corollary}\label{cor:ziel}
+Let the capacities and contents be integers and $2T\le A+B+C$. If $t$ can be reached from $s$, then $\dist(s,t)\le T+1$. For each $T\ge2$ the largest distance, over all capacities with $2T\le A+B+C$, is $2\fl{(T+1)/2}$.
+\end{corollary}
+So the conjecture $\dist(s,t)\le T+3$ of Zieli\'nski \cite{Zielinski} is true for integer contents. For real contents it fails, because $2T+1>T+3$ for integers $T\ge3$. For $T=1$ the largest distance is $1$.
+
+
 \subsection*{Earlier work}
-The state graph of the puzzle, drawn in triangular coordinates, goes back to Tweedie \cite{Tweedie}; see \cite{MW}. Hegde and Kulamarva \cite{HK} described the directed graph of the puzzle with three jugs; they do not bound the length of solutions. Zieli\'nski \cite{Zielinski} calls his note a sketch. It treats $T=A$ and solutions that start with the largest jug full. It observes that the reversible pours form paths and cycles, which is also our starting point. For other amounts of water, with $2T\le A+B+C$, he conjectures $\dist(s,t)\le T+3$. For $T\le A$ this follows from Theorem~\ref{thm:small}; for $T>A$ we do not prove it, see Section~\ref{sec:questions}. Wagon \cite{Wagon} wrote in 2015 that he knew of no other published work on this question, and mentioned unpublished investigations by S.~Morris, R.~Pratt, Jarnicki and Zieli\'nski. We searched OpenAlex, arXiv, Stack Exchange, the OEIS and the web and found no later bound. With a tap and a drain, bounds for two and more jugs are known \cite{BSV,ST}. In another variant there are no capacities and a pour doubles the content of the receiving jug \cite{FRW,JL}.
+The state graph of the puzzle, drawn in triangular coordinates, goes back to Tweedie \cite{Tweedie}; see \cite{MW}. Hegde and Kulamarva \cite{HK} described the directed graph of the puzzle with three jugs; they do not bound the length of solutions. Zieli\'nski \cite{Zielinski} calls his note a sketch. It treats $T=A$ and solutions that start with the largest jug full. It observes that the reversible pours form paths and cycles, which is also our starting point. For other amounts of water, with $2T\le A+B+C$, he conjectures $\dist(s,t)\le T+3$. McDiarmid and Ram\'{\i}rez Alfons\'{\i}n \cite{MRA} found the quickest way to share the water equally between two persons if $A=B+C$ and the largest jug is full in the beginning; we know this paper only from its abstract. Wagon \cite{Wagon} wrote in 2015 that he knew of no other published work on this question, and mentioned unpublished investigations by S.~Morris, R.~Pratt, Jarnicki and Zieli\'nski. We searched OpenAlex, zbMATH, arXiv, Stack Exchange, the OEIS and the web and found no later bound and no proof of Zieli\'nski's conjecture. With a tap and a drain, bounds for two and more jugs are known \cite{BSV,ST}. In another variant there are no capacities and a pour doubles the content of the receiving jug \cite{FRW,JL}.
 
 \section{Chords}\label{sec:chords}
 
@@ -324,6 +341,129 @@ Let $A=3k+1$, $B=3k$, $C=2k$, $T=4k$, so $\alpha=k-1$, $\beta=k$, $\gamma=2k$, $
 \[b,\ b+k,\ 3k-b,\ b+k-1,\ 3k+1-b,\ \dots,\ b+1,\ 4k-1-b,\ 2k-1-b .\]
 Here \eqref{eq:three} is used $k$ times and \eqref{eq:five} $k-1$ times. The last value lies again between $k-1$ and $k$. So we have used $4+3k+5(k-1)+2=8k+1$ chords and have come from $b$ to $2k-1-b\ne b$. After another $8k+1$ chords we are back at $b$. So the cycle has $16k+2$ states. It consists of regular states and can only be left to corners, from which it cannot be reached. So two opposite states have distance $8k+1$. This completes the proof of Theorem~\ref{thm:real}.\qed
 
+\section{The amount of water}\label{sec:total}
+
+\subsection{Turning}
+In this subsection the capacities are positive integers in any order, the contents are real, and $2T\le S$. As before, a jug with capacity at least $T$ is never called full. For a path or cycle $K$ let $M(K)$ be the number of its regular states with an empty jug minus the number of its regular states with a full jug.
+
+Call $b$ the successor of $a$, $c$ the successor of $b$, and $a$ the successor of $c$.
+
+\begin{lemma}\label{lem:turn}
+Every path and cycle can be directed such that at each regular state with an empty jug the chord by which we leave belongs to the successor of the jug of the chord by which we enter, and at each regular state with a full jug to its predecessor.
+\end{lemma}
+\begin{proof}
+Let $\{i,j,k\}=\{a,b,c\}$, and let $p$ and $q$ be regular states joined by an $i$-chord. Let $k$ be extreme in $p$. Then the other chord at $p$ is a $j$-chord. The pour along the $i$-chord is between $j$ and $k$.
+
+If $k$ is also extreme in $q$, it is empty in one of $p,q$ and full in the other, and the other chord at $q$ is a $j$-chord. So we meet the chords in the order $j,i,j$, with a step to the successor at one of $p,q$ and to the predecessor at the other. If $j$ is extreme in $q$, then the other chord at $q$ is a $k$-chord, and we meet the chords in the order $j,i,k$. These are two steps to the successor or two to the predecessor. If $k$ is empty in $p$, the pour to $q$ goes from $j$ to $k$, so $j$ is empty in $q$. If $k$ is full in $p$, the pour goes from $k$ to $j$, so $j$ is full in $q$.
+
+So if the rule holds at $p$ for one direction, it holds at $q$ for the same direction.
+\end{proof}
+
+So we can number the chords of a directed path one after the other by integers $h$, such that $h$ increases by $1$ at a regular state with an empty jug and decreases by $1$ at a regular state with a full jug, and such that the residue of $h$ modulo $3$ determines the jug of the chord. The last number minus the first is $M(K)$. On a cycle we get $M(K)$ if we go around once; it is a multiple of $3$.
+
+\begin{lemma}\label{lem:balance}
+$|M(K)|\le4$ for every path and $|M(K)|\le6$ for every cycle.
+\end{lemma}
+\begin{proof}
+We use induction on $S$.
+
+\emph{Two jugs have the same capacity.} Let $k$ be the third jug. Exchanging the contents of the two jugs is a symmetry that maps each $k$-chord to itself and exchanges its ends. The argument at the beginning of Section~\ref{sec:equal} uses only that two capacities are equal. So a path contains at most one $k$-chord and a cycle at most two. Let the numbers $h$ of the $k$-chords be the multiples of $3$. As $h$ changes in steps of $1$, it stays between two consecutive multiples of $3$ as long as we do not meet a $k$-chord. So on a path without a $k$-chord $|M(K)|\le1$. On a path with one $k$-chord, with number $0$ say, all numbers are between $-2$ and $2$, and $|M(K)|\le4$. On a cycle $h$ changes by $-3$, $0$ or $3$ from one $k$-chord to the next, so $|M(K)|\le6$; on a cycle without $k$-chords $M(K)=0$.
+
+\emph{All capacities are different.} We name the jugs such that $C$ is the smallest capacity; between $A$ and $B$ we do not fix an order, so what we show for $a$ and $b$ also holds with $a$ and $b$ exchanged (then successors become predecessors, but $M$ does not change). If $T\le C$, no jug is ever full. Then all regular states lie on small cycles, on which $M=6$ or $M=3$, and there are no mixed corners. Let $T>C$. We compare the puzzle with the puzzle with
+\[A'=A-C,\quad B'=B-C,\quad C'=C,\quad T'=T-C .\]
+These capacities are positive integers, $S'=S-2C<S$, and $2T'\le S'$. We have $A<T$ if and only if $A'<T'$, and the same for $B$. We show that each path or cycle $K$ of the old puzzle either is on the following list or corresponds to a path or cycle $K'$ of the new one with $M(K)=M(K')$.
+\begin{itemize}
+\item[(i)] Small cycles have $M=\pm6$ or $M=\pm3$.
+\item[(ii)] Let $T\le2C$. The states in which the contents are $0$, $T-C$, $C$ in some order form for $T<2C$ the path
+\[(0,T-C,C),(C,T-C,0),(C,0,T-C),(0,C,T-C),(T-C,C,0),(T-C,0,C)\]
+with $M=4$, and for $T=2C$ the path $(0,C,C),(C,C,0),(C,0,C)$ with $M=1$. Here we use $C<A$ and $C<B$.
+\item[(iii)] Let $S-T\le2C$. Then $A,B<T$, because $A\ge T$ would give $S-T\ge B+C>2C$. So we may replace all contents by the empty space, and (ii) gives a path with $M=-4$ or $M=-1$.
+\end{itemize}
+Call the other paths and cycles \emph{ordinary}. Let $U$ be the set of the states on ordinary paths and cycles in which $a$ or $b$ is extreme.
+
+\emph{States.} Let $(0,b,c)\in U$. If $b<C$, the state would be on a small cycle (for $c<C$; note that $c>0$ because $b<T$) or in (ii) (for $c=C$). If $b=C$, then $c=T-C\le C$, and it would be in (ii). So $b>C$. By symmetry $a>C$ for $(a,0,c)\in U$. Let $(A,b,c)\in U$, where $A<T$ and $a$ is full. If $S-T\le2C$, all capacities are smaller than $T$, as we saw. We also have $S-T\ge T>C$. So replacing contents by empty space we get $B-b>C$. If $S-T>2C$, then $B-b=S-T-(C-c)\ge S-T-C>C$. So always $B-b>C$, and $A-a>C$ for $(a,B,c)\in U$. We define
+\begin{align*}
+\Phi(0,b,c)&=(0,b-C,c),&\Phi(a,0,c)&=(a-C,0,c),\\
+\Phi(A,b,c)&=(A-C,b,c),&\Phi(a,B,c)&=(a,B-C,c).
+\end{align*}
+For $(0,B,c)$ and $(A,0,c)$ both definitions agree. We cannot have $a=b=0$ because of $T>C$, nor $a=A$ and $b=B$ because then $2T>S$. $\Phi$ keeps the content of $c$ and maps states to states of the new puzzle. A jug is empty (full) in $\Phi(p)$ if and only if it is empty (full) in $p$: for $a$ and $b$ this follows from the inequalities $b>C$, $a>C$, $B-b>C$, $A-a>C$ above. For $c=C$ we have to see that $C'<T'$: if $c=C$ and $a=0$, then $T'=(b-C)+C>C$, and similarly in the other cases. So $\Phi$ maps mixed corners to mixed corners and regular states to regular states, and $\Phi(U)$ lies on paths and cycles.
+
+Conversely let $p'$ be a state on a path or cycle of the new puzzle in which $a$ or $b$ is extreme, for example $p'=(0,b',c)$. Then $b'>0$, because $(0,0,T')$ is an isolated corner. So $(0,b'+C,c)$ is a state of the old puzzle. It is not an isolated corner: for $c=0$ we would have $b'=T'$, and for $b'+C=B<T$ and $c=C$ we would have $T'=B'+C>C$, so in both cases $p'$ would be an isolated corner too. It is not on the list, because $b'+C>C$: in (i) and (ii) all contents are at most $C$, and in (iii) and in the small cycles with a full jug $a$ is not empty, as $A>C$ and $A>S-T-C$ if $S-T\le2C$. So it is in $U$, and $p'\in\Phi(U)$. For $p'=(A',b',c)$ we have $b'<B'$, because otherwise $p'$ would have two full jugs or $B\geq T$, which gives $b'\le T'-A'<B'$; so $B-b'>C$. The state $(A,b',c)$ is not an isolated corner, for the same reasons as before. It is not in (ii) or on a small cycle without a full jug, because $A>C$, and not in (iii) or on a small cycle with a full jug, because there the empty space in each jug is at most $C$. So $(A,b',c)\in U$. Hence $\Phi$ is a bijection from $U$ to the corresponding set $U'$ of the new puzzle.
+
+\emph{$c$-chords.} In both puzzles the ends of the segment of all states with a given content $c$ are determined by $a+b=T-c$. One end is $(0,T-c,c)$ if $T-c\le B$ and $(T-c-B,B,c)$ otherwise. In the new puzzle it is $(0,T-c-C,c)$ if $T-c-C\le B-C$ and $(T-c-B,B-C,c)$ otherwise. The other end is treated in the same way. So $\Phi$ maps $c$-chords between states of $U$ to $c$-chords.
+
+\emph{$a$- and $b$-chords.} Let $p\in U$ and let $p$ lie on an $a$- or $b$-chord. We follow the path or cycle from $p$ along this chord until we come for the first time to a state $q\in U$. In the states $s_1,\dots,s_r$ between $p$ and $q$ jug $c$ is extreme and $a$ and $b$ are not, so $a$- and $b$-chords alternate. We do the same from $\Phi(p)$ along the chord of the same jug and get states $s_1',\dots,s'_{r'}$ and $q'$. We claim that $q'=\Phi(q)$ and $r=r'+2$, that $c$ is empty in one of $s_1,s_2$ and full in the other, and that $c$ is empty in $s_{l+2}$ if and only if it is empty in $s_l'$.
+
+Let first $p=(0,b,c)$. Then $b>C$, and $0<c\le C<A$. The chord is a $b$-chord, so $b$ is not full. It leads to $s_1=(c,b,0)$, and the $a$-chord leads from there to $s_2=(c,b-C,C)$. These states are regular. From now on there is a $b$-chord at each state with $c=C$, along which $c$ is poured into $a$, and an $a$-chord at each state with $c=0$, along which $b$ is poured into $c$. We compare with the new puzzle by the translation $\tau(x,y,z)=(x-C,y,z)$. The next $b$-chord starts in $s_2$, and leads to
+\[(c+C,b-C,0)\ \text{ if }c+C\le A,\qquad(A,b-C,c+C-A)\ \text{ otherwise.}\]
+In the new puzzle the $b$-chord of $\Phi(p)=(0,b-C,c)$ leads to $(c,b-C,0)$ if $c\le A-C$, and to $(A-C,b-C,c+C-A)$ otherwise. These are the images under $\tau$. Afterwards the two sequences remain related by $\tau$: a pour from $b$ into $c$ along an $a$-chord depends only on the contents of $b$ and $c$, and in a pour from $c$ into $a$ along a $b$-chord the empty space in $a$ is the same in both puzzles. The sequences end together, because $a=A$ if and only if $a'=A'$, and because $b$ has the same content in both; here the contents of $a$ in the new sequence are at least $c>0$, and those of $b$ are at most $b-C<B-C$ in both. In the last state $q$ either $b=0$ or $a=A$, and in both cases $\tau(q)=\Phi(q)$. This proves the claim in this case.
+
+Let now $p=(A,b,c)$ with $A<T$. Then $B-b>C$, and $c<C$, because otherwise two jugs would be full and $p$ would be isolated. The chord is a $b$-chord, so $b>0$. It leads to $s_1=(A-C+c,b,C)$, and then the $a$-chord leads to $s_2=(A-C+c,b+C,0)$. Both are regular. The next $b$-chord leads to $(A-2C+c,b+C,C)$ if $A-2C+c\ge0$ and to $(0,b+C,A-C+c)$ otherwise. In the new puzzle the $b$-chord of $\Phi(p)=(A-C,b,c)$ leads to $(A-2C+c,b,C)$ if $A-2C+c\ge0$ and to $(0,b,A-C+c)$ otherwise. These are the images under $\tau^*(x,y,z)=(x,y-C,z)$. Afterwards $a$ is always poured into $c$ and $c$ into $b$, and the empty space in $b$ is the same in both puzzles. So the sequences remain related by $\tau^*$ and end together, with $b=B$ or $a=0$, and $\tau^*(q)=\Phi(q)$.
+
+The remaining cases $p=(a,0,c)$ and $p=(a,B,c)$ follow by exchanging $a$ and $b$.
+
+\emph{Conclusion.} Every path or cycle contains a state in which $a$ or $b$ is extreme. For a path take an end. On a cycle without such a state $a$- and $b$-chords would alternate, and $a$ would always change in the same direction. So $\Phi$ induces a bijection from the ordinary paths and cycles of the old puzzle to the paths and cycles of the new one. It maps paths to paths, and as the additional states $s_1,s_2$ cancel, $M$ does not change. By induction the lemma holds for the new puzzle.
+\end{proof}
+
+Both bounds are attained by the list in the proof.
+
+\subsection{Upper bound for integer contents}\label{sec:totalupper}
+Let the contents be integers and $A<T$, $2T\le S$. Then $T<B+C$, and we use the notation of Section~\ref{sec:hex}. For a path or cycle $K$ let $f(K)$ be the number of its regular states with a full jug plus half the number of its corners. In a mixed corner one jug is empty and one is full, so $K$ has
+\begin{equation}\label{eq:NfM}
+N(K)=2f(K)+M(K)
+\end{equation}
+states. The side $a=A$ of the hexagon contains $\alpha+1$ states, two of them corners. So the sum of $f(K)$ over all $K$ is $\alpha+\beta+\gamma=T-\delta$. The boundary contains $S=2T+\delta$ states.
+
+Let first $A>B>C$, and let $t$ lie on a path $P$. Let $o$ be the number of states of the other two paths together, and let $f_o$ be the sum of $f$ over them. By \eqref{eq:NfM} and Lemma~\ref{lem:balance},
+\begin{equation}\label{eq:two}
+N(P)\le2T+\delta-o\qquad\text{and}\qquad N(P)\le2T-2\delta-2f_o+4 .
+\end{equation}
+If $N(P)\le6$, then $\dist(s,t)\le4\le2\fl{T/2}-2$ for $T\ge6$. Let $N(P)>6$. We show
+\begin{equation}\label{eq:goal}
+N(P)\le2T-6\ \text{ if $T$ is even},\qquad N(P)\le2T-8\ \text{ if $T$ is odd.}
+\end{equation}
+Then Lemma~\ref{lem:dist}(a) gives $\dist(s,t)\le T-2$ and $\dist(s,t)\le T-3$, respectively.
+
+By the proof of Lemma~\ref{lem:hex}, the paths of $c_1,c_2,c_3,c_4$ contain a regular state with $c=C$. So they have $f\ge2$. If $T>2C$, the path of $c_0$ contains the regular state $(C,\gamma-C,C)$, and in the same way the path of $c_5$ contains $(\gamma-C,C,C)$. So then all three paths have $f\ge2$. If $T\le2C$, then $c_0$ and $c_5$ form a path with $f=1$, which has $6$ states for $T<2C$ and $3$ states for $T=2C$; it is not $P$.
+
+\emph{$T>2C$.} Here $f_o\ge4$ and $N(P)\le2T-2\delta-4$. This is enough if $\delta\ge2$, and if $\delta=1$ and $T$ is even. If $\delta=0$, then $S-T=T>2C$. If $\delta=1$ and $T$ is odd, then $S-T=T+1>2C$. By Lemma~\ref{lem:hex}(e) all paths have at least $4$ states in these two cases, and those of $c_1$ and $c_4$ have at least $5$. So $o\ge8$, which is enough for $\delta=0$. For $\delta=1$ we need $o\ge9$, so we have to exclude that both other paths have $4$ states. A path with $4$ states that starts in $c_0$ is
+\[c_0,\ (C,\gamma,0),\ (C,\gamma-C,C),\ (2C,\gamma-C,0),\]
+so $A=2C$ and it ends in $c_3$; for $A\ne2C$ the fourth state would be regular. In the same way a path with $4$ states that starts in $c_5$ ends in $c_2$, and $B=2C$. A path with $4$ states from $c_2$ to $c_3$ is impossible, because its second and third state $(\beta,B-C,C)$ and $(A-C,\alpha,C)$ would be joined by a $b$-chord, which changes $c$. As $A\ne B$, at most one path has $4$ states.
+
+\emph{$T=2C$.} Here $T$ is even and $f_o\ge1+2$, so $N(P)\le2T-2\delta-2$. This is enough if $\delta\ge2$. By Lemma~\ref{lem:hex}(b), $o\ge6$, and $o\ge7$ for $\delta=1$. So $N(P)\le2T-6$ also for $\delta\le1$.
+
+\emph{$T<2C$.} One of the other paths has $6$ states, so $o\ge9$, and $f_o\ge1+2$. The first is enough for $\delta\le1$, the second, $N(P)\le2T-2\delta-2$, for $\delta\ge3$, and for $\delta=2$ if $T$ is even. If $\delta=2$ and $T$ is odd, then $S-T=T+2\ne2C$. So the other path has at least $4$ states by Lemma~\ref{lem:hex}(e), $o\ge10$ and $N(P)\le2T-8$.
+
+Now let $t$ lie on a cycle $K$. Small cycles give $\dist(s,t)\le3$. Otherwise the three paths have at least $11$ states and $f\ge1$ each. So
+\[N(K)\le2T+\delta-11\qquad\text{and}\qquad N(K)\le2(T-\delta-3)+6=2T-2\delta .\]
+We use the first for $\delta\le2$ and the second for $\delta\ge3$. In both cases $2\dist(s,t)\le N(K)+1\le2T-5$, so $\dist(s,t)\le T-3$.
+
+Let now $A>B=C$. As we saw, the three paths have $2$, $4$ and $4$ states, and $\dist(s,t)\le3$ on them. On cycles the same argument works with $10$ instead of $11$.
+
+Finally let $A=B$. If $C\ge3$, then \eqref{eq:run} gives $2\dist(s,t)\le\frac{4A}C+9\le\frac43A+9$. For $A\ge18$ this is at most $2A-3\le2T-5$. If $C=2$, we saw that $T=A+1$ and $2\dist(s,t)\le A+4=T+3$, which is at most $2T-5$ for $T\ge8$. For $C=1$ there is no such $T$. The remaining cases are $A=B\le17$ with $C\ge3$, and $T\le7$ and $T=9$. They are finitely many and were checked by computer, see Section~\ref{sec:checks}.
+
+\subsection{Equality for integer contents}
+Let $m\ge4$. We take $T=2m$ and the capacities $2m-1,\ m+1,\ m$, or $T=2m+1$ and the capacities $2m,\ m+2,\ m+1$. In both cases $\alpha=1$, $\beta=m-1$, $\gamma=m$, $B-C=1$, and $\delta=0$ or $\delta=1$. As in Section~\ref{sec:lower}, three chords lead from $c_4$ to $(T-2,2,0)$, because $B+\alpha-C=2$. For $1<b<\beta$ we have
+\[(T-b,b,0)\to(T-b,0,b)\to(\beta-b,B,b)\to(\beta-b,B+b-C,C)\to(\beta-b+C,b+1,0).\]
+So after $4(m-3)$ further chords we come to $b=m-1=\beta$, and two more chords lead to $c_1$. The path from $c_4$ to $c_1$ has $L=3+4(m-3)+2=4m-7$ chords. Let $s=c_5=(m,0,C)$. It is at distance $1$ from $c_4$. All three contents of $c_1=(0,B,\beta)$ differ from those of $s$, and a pour changes only two, so $c_1$ is at distance $2$ by Lemma~\ref{lem:two}. As $c_5$ is not on the path, some state of the path is at distance $\fl{(L+1+2)/2}=2m-2=2\fl{T/2}-2$ from $s$, as in Section~\ref{sec:lower}. For $T=8$ and $T\ge10$ this proves the equality in Theorem~\ref{thm:total}(a).
+
+\begin{proof}[Proof of Corollary~\ref{cor:ziel}]
+For $T\le A$ use Theorem~\ref{thm:small}, for $T>A$ Theorem~\ref{thm:total}(a). For odd $T\ge3$ the capacities $T,T,2$ give the distance $T+1$. For even $T\ge2$ take the capacities $T,T,1$. In the proof of Theorem~\ref{thm:small} we saw that all states except $(T,0,0)$ and $(0,T,0)$ form one path with $2T-1$ states, whose ends $(T-1,0,1)$ and $(0,T-1,1)$ are at distances $1$ and $2$ from $(T,0,0)$. So some state is at distance $\fl{(1+2+2T-2)/2}=T$.
+\end{proof}
+
+\subsection{Real contents}
+Let the contents be real and $2T\le S$. We use some facts from Section~\ref{sec:real}. There we assumed $A\ge5$, and $A>B$ in the second subsection, but the numbers of states, the formulas for $\kappa_a,\kappa_b,\kappa_c$ and the properties of the set $X$ do not depend on this. On isolated corners and small cycles $\dist(s,t)\le3\le2\lceil T\rceil+1$. If $T\le A$, we saw there that a cycle has at most $4\lceil T\rceil+2$ states, and that a path has at most $2\lceil T\rceil+2$ states or, only if $T$ is not an integer, at most $4\fl T+2\le4\lceil T\rceil-2$ states. So $\dist(s,t)\le2\lceil T\rceil+1$ by Lemma~\ref{lem:dist}.
+
+Let $T>A$, and let $t$ lie on a path or cycle $K$ with $N$ states. As in Section~\ref{sec:real}, $K$ is contained in a set $X$ of $S$ or $2S$ states. If $X$ has $S$ states, then $2\dist(s,t)\le S+3\le3A+3<3T+3$, and $\dist(s,t)\le2T+1$ because $T\ge1$. Let $X$ have $2S$ states, and let $r=\lceil T\rceil-T$. In the states of $X$ with $a=A$ the content $b$ belongs to one of two different classes $u,v$ modulo $1$ with $u+v\equiv T$, and $0\le b\le\alpha$, where $\alpha\equiv T$. Each class has at most $\lceil\alpha\rceil=\alpha+r$ elements in this interval: this is clear if $\alpha$ is not an integer, and if $\alpha$ is an integer, then $u$ and $v$ are not the class of the integers, because otherwise $u=v$. The same holds for $b=B$ and $c=C$. So $X$ contains at most $2(\alpha+\beta+\gamma)+6r=2(T-\delta)+6r$ states with a full jug. Note that $\delta-2r=S-2\lceil T\rceil$ is an integer.
+
+If $K$ is a cycle, Lemma~\ref{lem:balance} gives
+\[N\le2S=4T+2\delta\qquad\text{and}\qquad N\le4(T-\delta)+12r+6 .\]
+If $\delta\le2r+1$, the first bound is at most $4T+4r+2$. Otherwise $\delta\ge2r+2$, and the second one is at most $4T+4r-2$. As $T+r=\lceil T\rceil$, we get $2\dist(s,t)\le N+1\le4\lceil T\rceil+3$ and $\dist(s,t)\le2\lceil T\rceil+1$.
+
+If $K$ is a path, then $X$ contains all six mixed corners, as we saw in Section~\ref{sec:real}. The other two paths have at least two states each, so $N\le4T+2\delta-4$. The definition of $f$ and \eqref{eq:NfM} make sense for real contents too, and $f(K)$ is at most the number of states of $K$ with a full jug. So Lemma~\ref{lem:balance} gives $N\le4(T-\delta)+12r+4$. If $\delta\le2r+2$, the first bound is at most $4T+4r$. Otherwise $\delta\ge2r+3$, and the second one is at most $4T+4r-8$. So $2\dist(s,t)\le N+3\le4\lceil T\rceil+3$.
+
+\emph{Equality.} Let $T\ge1$ be an integer, take the capacities $T,T,1$, and let $0<u<1$, $u\ne\frac12$. We start in $(0,T-u,u)$ along the $b$-chord. As in the proof of Lemma~\ref{lem:zero}, the $b$- and $a$-chords lead through the $T$ states $(u+i,T-u-i,0)$, $0\le i<T$, and between them the $T-1$ states $(u+i,T-1-u-i,1)$, $0\le i<T-1$, to $(T-1+u,0,1-u)$, and the $c$-chord leads to $(0,T-1+u,1-u)$. These are $2T+1$ states after the first one. In the same way, with $1-u$ instead of $u$, we come back to $(0,T-u,u)$ after $2T+1$ further chords. So this is a cycle with $4T+2$ states, all of them regular. From a state on the cycle one can leave it only to corners, and from corners one cannot come back. So opposite states are at distance $2T+1$. This proves Theorem~\ref{thm:total}(b).\qed
+
 \section{Computer checks}\label{sec:checks}
 
 The checks of the theorems use only the definition of a pour and breadth-first search, not the chords.
@@ -333,6 +473,9 @@ The checks of the theorems use only the definition of a pour and breadth-first s
 \item Theorem~\ref{thm:small}: all cases with $T\le A\le56$.
 \item Theorem~\ref{thm:real}: contents that are multiples of $1/N$, for $N=3,4,5,7,11,13$ and $A$ up to $25,15,17,11,7,6$, respectively. For $T>A$ we used the symmetry and took only $2T\le S$. The bound also holds for $A=3,4$ in these cases.
 \item The lemmas and the numbers of states on paths and cycles were tested separately, with the chords computed from the definition of a pour, for small $A$ and near the extremal cases, and the three families of Section~\ref{sec:lower} for $k\le40$.
+\item Theorem~\ref{thm:total}(a): all capacities and all starting states for $T\le60$, which includes the finitely many cases needed in Section~\ref{sec:totalupper}, and the examples with equality for $T\le301$.
+\item Theorem~\ref{thm:total}(b): contents that are multiples of $1/N$, for $N=2,3,4,5,7,11$ and $T$ up to $30,22,17,14,12,7$, respectively.
+\item Lemmas~\ref{lem:turn} and~\ref{lem:balance}, including the step from the old to the new puzzle, for contents that are multiples of $1/N$ with $N=1,2,3,4,5,7,11$ and capacities up to $28,15,13,10,9,8,6$, respectively, and the bounds for $o$, $f$ and $N(P)$ in Section~\ref{sec:totalupper} for $A\le44$.
 \end{itemize}
 
 \section{Questions}\label{sec:questions}
@@ -341,11 +484,9 @@ What happens with more jugs? For four jugs with capacities at most $A$ and integ
 \[2,\,3,\,6,\,8,\,10,\,12,\,16,\,20,\,22,\,24,\,33\qquad(A=1,\dots,11).\]
 We do not know how fast this number grows. For three jugs and real contents, we do not know the exact maximum if $A\not\equiv1\pmod3$.
 
-Let $A<T$ and $2T\le A+B+C$, and let the contents be integers. Zieli\'nski \cite{Zielinski} conjectures $\dist(s,t)\le T+3$. Theorem~\ref{thm:main} gives only a bound in terms of $A$. A computation for all $A\le26$ found no reachable $t$ with $\dist(s,t)>T+1$, also for $T\le A$. Is $\dist(s,t)\le T+1$ always true?
-
 \section*{Use of AI and status of the proofs}
 
-The statements, proofs, programs and text of this paper were produced with Claude, an AI system by Anthropic, at the request of the author. A separate instance of the same AI system was asked to refute the results. It worked through all proofs, twice, and wrote its own test programs. It found no false theorem, but some wrong formulas and several gaps in the written proofs; these have been corrected. The proofs have not yet been checked by a mathematician.
+The statements, proofs, programs and text of this paper were produced with Claude, an AI system by Anthropic, at the request of the author. A separate instance of the same AI system was asked to refute the results. It worked through all proofs, those of Theorems~\ref{thm:main}, \ref{thm:small} and~\ref{thm:real} twice, and wrote its own test programs. It found no false theorem, but some wrong formulas, a wrong remark and several gaps in the written proofs; these have been corrected. The proofs have not yet been checked by a mathematician.
 
 A few parts have been checked in Lean~4 with its library mathlib \cite{Lean,mathlib}: Lemma~\ref{lem:two} for mixed corners and integer contents, inequality \eqref{eq:E}, the first states of the six paths in the proof of Lemma~\ref{lem:hex}, and, for targets on paths, the arithmetic that leads from the numbers of states in Lemma~\ref{lem:hex} and Section~\ref{sec:upper} to the bound of Theorem~\ref{thm:main}. The theorems themselves have not been formalized.
 
@@ -360,6 +501,7 @@ The programs and the Lean file are available from the author on request, so that
 \bibitem{JL} G.~J\"ager and T.~Lehtil\"a, The generalized double pouring problem: analysis, bounds and algorithms, \emph{Discrete Appl. Math.} \textbf{388} (2026), 201--221. \href{https://doi.org/10.1016/j.dam.2026.03.035}{doi:10.1016/j.dam.2026.03.035}.
 \bibitem{Lean} L.~de Moura and S.~Ullrich, The Lean 4 theorem prover and programming language, in \emph{Automated Deduction -- CADE 28}, Lecture Notes in Comput. Sci. \textbf{12699}, Springer, 2021, pp.~625--635. \href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
 \bibitem{mathlib} The mathlib Community, The Lean mathematical library, in \emph{Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs (CPP 2020)}, ACM, 2020, pp.~367--381. \href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
+\bibitem{MRA} C.~J.~H.~McDiarmid and J.~Ram\'{\i}rez Alfons\'{\i}n, Sharing jugs of wine, \emph{Discrete Math.} \textbf{125} (1994), 279--287. \href{https://doi.org/10.1016/0012-365X(94)90169-4}{doi:10.1016/0012-365X(94)90169-4}.
 \bibitem{ST} M.-Z.~Shieh and S.-C.~Tsai, Jug measuring: Algorithms and complexity, \emph{Theoret. Comput. Sci.} \textbf{396} (2008), 50--62. \href{https://doi.org/10.1016/j.tcs.2008.01.003}{doi:10.1016/j.tcs.2008.01.003}.
 \bibitem{Tweedie} M.~C.~K.~Tweedie, A graphical method of solving Tartaglian measuring puzzles, \emph{Math. Gaz.} \textbf{23} (1939), no.~255, 278--282. \href{https://doi.org/10.2307/3606420}{doi:10.2307/3606420} (cited after \cite{MW}).
 \bibitem{Wagon} S.~Wagon, Problem of the Week 1204: A pitcher problem, solution, Macalester College, 23 March 2015, \url{http://stanwagon.com/potw/current_solutions/s1204.html}.
